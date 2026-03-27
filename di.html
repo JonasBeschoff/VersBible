@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bible Verse</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: #2e2a26;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    color: #f5e6d3;
+  }
+
+  .container {
+    text-align: center;
+    max-width: 600px;
+  }
+
+  button {
+    background: #d6bfa7;
+    color: #2e2a26;
+    border: none;
+    padding: 15px 30px;
+    font-size: 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #e6d2bd;
+  }
+
+  #verse {
+    margin-top: 30px;
+    font-size: 22px;
+    opacity: 0;
+    transition: opacity 2s ease;
+  }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+  <button id="btn" onclick="showVerse()">Verse</button>
+  <div id="verse"></div>
+</div>
+
+<script>
+const verses = [
+"John 3:16: For God so loved the world...",
+"Psalm 23:1: The Lord is my shepherd; I shall not want.",
+"Philippians 4:13: I can do all things through Him who strengthens me.",
+"Isaiah 41:10: Fear not, for I am with you.",
+"Romans 8:28: All things work together for good to those who love God.",
+"Matthew 11:28: Come to me, all who labor and are heavy laden.",
+"Psalm 34:18: The Lord is near to the brokenhearted.",
+"Proverbs 3:5: Trust in the Lord with all your heart.",
+"2 Corinthians 12:9: My power is made perfect in weakness.",
+"Joshua 1:9: Be strong and courageous!",
+"Psalm 46:1: God is our refuge and strength.",
+"John 14:27: Peace I leave with you.",
+"Psalm 37:5: Commit your way to the Lord.",
+"Hebrews 11:1: Faith is the assurance of things hoped for.",
+"Psalm 55:22: Cast your burden on the Lord.",
+"Romans 12:12: Rejoice in hope.",
+"Psalm 91:11: He will command His angels concerning you.",
+"Matthew 6:34: Do not worry about tomorrow.",
+"1 Peter 5:7: Cast all your anxiety on Him.",
+"Psalm 27:1: The Lord is my light and my salvation.",
+"Isaiah 40:31: Those who hope in the Lord will renew their strength.",
+"Psalm 139:14: I praise you, for I am fearfully and wonderfully made.",
+"John 16:33: In this world you will have trouble, but take heart.",
+"Psalm 118:24: This is the day the Lord has made.",
+"Romans 15:13: May the God of hope fill you with joy.",
+"Psalm 121:2: My help comes from the Lord.",
+"Matthew 5:14: You are the light of the world.",
+"Galatians 5:22: The fruit of the Spirit is love.",
+"Psalm 62:1: My soul finds rest in God alone.",
+"Isaiah 26:3: You keep him in perfect peace.",
+"Psalm 19:14: Let the words of my mouth be acceptable to you.",
+"Romans 10:17: Faith comes from hearing.",
+"Psalm 16:11: You make known to me the path of life.",
+"Matthew 7:7: Ask, and it will be given to you.",
+"Psalm 145:18: The Lord is near to all who call on Him.",
+"Hebrews 13:5: I will never leave you.",
+"Psalm 9:9: The Lord is a refuge.",
+"Isaiah 43:2: When you pass through the waters, I will be with you.",
+"Psalm 30:5: Weeping may endure for a night, but joy comes in the morning.",
+"Romans 5:5: God's love has been poured into our hearts.",
+"Psalm 112:7: He will not fear bad news.",
+"Matthew 28:20: I am with you always.",
+"Psalm 63:3: Your steadfast love is better than life.",
+"Philippians 4:6: Do not be anxious about anything.",
+"Psalm 84:11: The Lord gives grace and glory.",
+"Isaiah 12:2: God is my salvation.",
+"Psalm 73:26: God is the strength of my heart.",
+"John 8:12: I am the light of the world.",
+"Psalm 119:105: Your word is a lamp to my feet.",
+"Romans 8:38: Nothing can separate us from the love of God.",
+"Psalm 147:3: He heals the brokenhearted.",
+"Matthew 19:26: With God all things are possible.",
+"Psalm 18:2: The Lord is my rock.",
+"Isaiah 30:15: In quietness and trust is your strength.",
+"Psalm 33:20: Our soul waits for the Lord.",
+"John 10:10: I came that they may have life.",
+"Psalm 25:4: Show me your ways.",
+"Romans 6:23: The gift of God is eternal life.",
+"Psalm 138:3: You made me bold with strength.",
+"Matthew 21:22: Whatever you ask in prayer, you will receive.",
+"Psalm 56:3: When I am afraid, I trust in you.",
+"Isaiah 55:8: My thoughts are not your thoughts.",
+"Psalm 31:24: Be strong.",
+"John 6:35: I am the bread of life.",
+"Psalm 100:5: The Lord is good.",
+"Romans 1:16: The gospel is the power of God.",
+"Psalm 42:11: Hope in God.",
+"Matthew 5:8: Blessed are the pure in heart.",
+"Psalm 86:5: You are good and forgiving.",
+"Isaiah 41:13: I will uphold you.",
+"Psalm 28:7: The Lord is my strength.",
+"John 15:5: Apart from me you can do nothing.",
+"Psalm 40:2: He lifted me out of the pit.",
+"Romans 14:8: Whether we live or die, we belong to the Lord.",
+"Psalm 90:14: Satisfy us with your steadfast love.",
+"Matthew 6:21: Where your treasure is, there your heart will be also.",
+"Psalm 119:11: I have stored up your word in my heart.",
+"Isaiah 58:11: The Lord will guide you always.",
+"Psalm 126:5: Those who sow in tears will reap with joy.",
+"John 1:5: The light shines in the darkness.",
+"Psalm 66:20: God has heard my prayer.",
+"Romans 8:1: No condemnation.",
+"Psalm 3:3: You are a shield around me.",
+"Matthew 11:30: My yoke is easy.",
+"Psalm 92:1: It is good to give thanks to the Lord.",
+"Isaiah 49:15: I will not forget you.",
+"Psalm 119:50: Your word comforts me.",
+"John 11:25: I am the resurrection.",
+"Psalm 27:14: Wait for the Lord.",
+"Romans 12:21: Do not be overcome by evil.",
+"Psalm 145:9: The Lord is good to all.",
+"Matthew 5:16: Let your light shine.",
+"Psalm 51:10: Create in me a clean heart.",
+"Isaiah 40:29: He gives strength.",
+"Psalm 118:6: The Lord is with me.",
+"John 14:6: I am the way.",
+"Psalm 62:5: My hope is in God.",
+"Romans 15:5: May God give you endurance and encouragement."
+];
+
+let used = false;
+
+function showVerse() {
+  if (used) return;
+
+  used = true;
+
+  const btn = document.getElementById("btn");
+  const verseBox = document.getElementById("verse");
+
+  const randomIndex = Math.floor(Math.random() * verses.length);
+
+  btn.style.display = "none";
+
+  verseBox.innerText = verses[randomIndex];
+
+  setTimeout(() => {
+    verseBox.style.opacity = 1;
+  }, 100);
+}
+</script>
+
+</body>
+</html>
